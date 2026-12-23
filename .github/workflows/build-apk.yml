@@ -530,9 +530,9 @@ jobs:
 
           buf = [0.0] * int(RATE * 8.1)
           for k in range(9):
-              start, gain = int(k * .9 * RATE), 1.0 + 1.0 * k / 8
+              start, gain = int(k * .9 * RATE), 1.0 + 0.15 * k / 8
               for j in range(min(len(bark), len(buf) - start)):
-                  buf[start + j] += math.tanh(bark[j] / 32768 * gain)
+                  buf[start + j] += max(-1.0, min(1.0, bark[j] / 32768 * gain))
           save('ring_bark', buf)
 
           for name, (kind, every, notes) in PATTERNS.items():
